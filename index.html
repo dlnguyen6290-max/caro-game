@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="Chơi cờ caro cùng bạn bè hoặc thử sức với máy tính.">
+  <title>Cờ Caro — Nối 5 để thắng</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Cờ Caro trang chủ"><span class="brand-mark">✳</span> caro<span class="brand-dot">.</span></a>
+      <span class="top-note"><span class="online-dot"></span> Sẵn sàng cho một ván mới</span>
+    </header>
+
+    <section class="game-layout" aria-label="Trò chơi cờ caro">
+      <div class="game-main">
+        <div class="intro">
+          <p class="eyebrow">TRÒ CHƠI KINH ĐIỂN</p>
+          <h1>Nối 5 để <span>thắng.</span></h1>
+          <p class="subtitle">Tạo một hàng 5 quân liên tiếp theo chiều ngang, dọc hoặc chéo.</p>
+        </div>
+
+        <div class="game-card">
+          <div class="game-toolbar">
+            <div class="turn-indicator" id="turn-indicator" aria-live="polite">
+              <span class="turn-stone x-stone" id="turn-stone">X</span>
+              <div><span class="turn-label" id="turn-label">Lượt của bạn</span><span class="turn-hint" id="turn-hint">Đặt quân xuống bàn cờ</span></div>
+            </div>
+            <label class="mode-picker">CHẾ ĐỘ
+              <select id="mode-select" aria-label="Chọn chế độ chơi">
+                <option value="pvp">Hai người chơi</option>
+                <option value="ai">Đấu với máy</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="board-wrap">
+            <div class="board" id="board" role="grid" aria-label="Bàn cờ caro 15 nhân 15"></div>
+          </div>
+
+          <div class="game-actions">
+            <span class="move-count" id="move-count">0 nước đi</span>
+            <div class="action-buttons">
+              <button class="button button-quiet" id="undo-button" type="button" title="Đi lại một nước">↶ <span>Đi lại</span></button>
+              <button class="button button-primary" id="new-game-button" type="button"><span aria-hidden="true">＋</span> Ván mới</button>
+            </div>
+          </div>
+        </div>
+        <p class="keyboard-note">Chọn một ô trống trên bàn cờ để đặt quân.</p>
+      </div>
+
+      <aside class="side-panel">
+        <div class="side-heading"><span class="sparkle">✦</span><span>LUẬT CHƠI</span></div>
+        <h2>Đơn giản mà<br>đầy chiến thuật.</h2>
+        <div class="rule-list">
+          <div class="rule-item"><span class="rule-number">01</span><p>Hai bên lần lượt đặt quân vào ô trống.</p></div>
+          <div class="rule-item"><span class="rule-number">02</span><p>Nối đủ <strong>5 quân liên tiếp</strong> để chiến thắng.</p></div>
+          <div class="rule-item"><span class="rule-number">03</span><p>Chặn đối thủ — và đừng bỏ lỡ cơ hội của bạn.</p></div>
+        </div>
+        <div class="side-tip"><span aria-hidden="true">☻</span><p>Chơi cùng bạn bè hoặc luyện chiến thuật với máy tính.</p></div>
+        <div class="side-footer">THIẾT KẾ CHO NHỮNG NƯỚC ĐI HAY</div>
+      </aside>
+    </section>
+    <footer class="page-footer">Một ván cờ, vô vàn khả năng <span>✳</span></footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
