@@ -208,12 +208,14 @@ function scorePosition(row, col, player) {
 function undoMove() {
   if (!moves.length || isThinking) return;
   let removeCount = currentMode === 'ai' ? Math.min(2, moves.length) : 1;
+  let firstRemoved;
   while (removeCount > 0) {
     const move = moves.pop();
+    firstRemoved = move;
     board[move.row][move.col] = null;
     removeCount -= 1;
   }
-  currentPlayer = 'X';
+  currentPlayer = firstRemoved.player;
   gameOver = false;
   winningCells = [];
   render();
